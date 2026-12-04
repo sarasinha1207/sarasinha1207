@@ -11,7 +11,7 @@
 
 <img src="assets/engine-room.svg" width="100%" alt="My engine room. Languages: Python, TypeScript, JavaScript, SQL, HTML5, CSS3. Frontend: React, Next.js, Tailwind CSS, responsive UI, accessibility. AI and ML: Gemini API, scikit-learn, XGBoost, pandas, SHAP, Streamlit, Jupyter. Backend and data: Node.js, Express.js, REST APIs, Zod, MongoDB, MySQL. Tools and deployment: Git, GitHub, GitHub Actions, Vercel, Postman, VS Code. Cloud: shipping on Vercel, exploring Google Cloud and Azure, curious about Web3.">
 
-<img src="assets/commit-log.svg" width="100%" alt="Commit log — a year of building: my real public GitHub contributions over the past year, with total contributions, active days, longest streak and busiest day. Re-rendered daily.">
+<img src="https://raw.githubusercontent.com/sarasinha1207/sarasinha1207/output/commit-log.svg" width="100%" alt="Commit log — a year of building: my real public GitHub contributions over the past year, with total contributions, active days, longest streak and busiest day. Re-rendered daily.">
 
 <p align="center">
   <a href="https://www.linkedin.com/in/sara-sinha-547a58369/"><img src="https://img.shields.io/badge/Let's_build_something-6A43B5?style=for-the-badge&logo=linkedin&logoColor=EDEBFA" alt="Connect on LinkedIn"></a>

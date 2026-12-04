@@ -24,11 +24,17 @@ jobs:
       - run: node scripts/commit-log.mjs
         env:
           GH_USERNAME: ${{ github.repository_owner }}
-      - name: Commit if changed
+          OUTPUT_PATH: ${{ runner.temp }}/out/commit-log.svg
+      # Replace the `output` branch with a single fresh commit, so main never gets bot commits
+      # and `output` never accumulates history. Skips the push if the refresh failed.
+      - name: Publish to output branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add assets/commit-log.svg
-          git diff --cached --quiet && exit 0
+          cd "$RUNNER_TEMP/out" 2>/dev/null && [ -f commit-log.svg ] || { echo "No new image; keeping the current one."; exit 0; }
+          git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh commit log"
-          git push
+          git add commit-log.svg
+          git commit -q -m "chore: refresh commit log"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
